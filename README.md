@@ -1,7 +1,7 @@
 # Large-Fire-Natural-Built
 Predicting Large Fire Risk Using the Natural and Built Environment
 
-## Dependencies used
+## Packages used
 pip install pandas numpy scikit-learn geopandas shapely pyproj torch torchvision torchaudio matplotlib seaborn
 
 ## Data Sources
@@ -27,7 +27,7 @@ pip install pandas numpy scikit-learn geopandas shapely pyproj torch torchvision
 3. **GHS Download** (`3DownloadGHS.py`): Downloads GHS population tiles (100m and 1km resolution) for the needed epochs (1990-2020). Outputs saved in the folder `GHS_Population`
 4. **Population** (`4FiresPop.py`): Creates seamless mosaics from downloaded GHS tiles (100m + 1km) for each epoch (1990‑2020). For each fire, extracts population density at ignition point and calculates Euclidean distance to the nearest urban, suburban, low‑density, and rural settlement using a ring‑search. Outputs `fires_with_weather_roads_pop.csv`
 5. **BiLSTM** (`5BILSTM.py`): Trains Bidirectional LSTM model on the optimal weather window (10 days before + 3 days after), shows Accuracy, Precision, Recall, F1, and Confusion Matrix.
-6. **Sensitivity Testing** (`6BILSTMSens.py`): The sensitivity testing for many combinations of before/after ignition days. Runs for 9+ hours. Bash file is on a CPU and that could be changed later.
+6. **Sensitivity Testing** (`6BILSTMSens.py`): The sensitivity testing for many combinations of before/after ignition days. Runs for 9+ hours. Bash file is on a CPU and that could be changed later. Generates csv used for plotting.
 7. **Plots** (`7BILSTMPlot.py`): Heatmaps, line plots by F1 and Accuracy from the sensitivity testing results.
 
 ## Methodology
