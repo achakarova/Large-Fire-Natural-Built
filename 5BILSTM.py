@@ -11,13 +11,20 @@ import torch.nn as nn
 import torch.optim as optim #optimizers like Adam (updates weights during training)
 from torch.utils.data import DataLoader, TensorDataset #for batching data
 
-#To do: incorporate fires at the same time into the model
-#Sensitivity testing: experiment with different days before and after
+#To do: Small fires: run small fires not included in train/test = run model to make sure true positive/negative ratio is correct
+#Feature importance: figure out what its not using much
+
+#current conditions for fire, past 10 days, difference 3 day chunks of weather data and order from smallest wind/other variables to the largest 
+# and run them all through the LSTM with the same initial 10 days = how does risk of wildfire changes over the next. how much does that risk go up 
+# = dependednt on the future. 
+
+#using today's conditions, some test cases on LA mountains 
+
 
 random.seed(42)
 np.random.seed(42)
 torch.manual_seed(42)
-os.chdir("GridMetData")
+os.chdir("GridMetData") #Change to your directory
 df = pd.read_csv('fires_with_weather_roads_pop.csv')
 df['LARGE_FIRE'] = (df['FIRE_SIZE'] > 100).astype(int)
 df['DISCOVERY_DATE'] = pd.to_datetime(df['DISCOVERY_DATE'])
@@ -120,8 +127,8 @@ for folder, geoid in folder_to_geoid.items():
         geoid_weather.setdefault(geoid, {})[var] = df_w
 
 #DEFINE TEMPORAL WINDOW
-before_days = 30 #Number of days before ignition to include
-after_days  = 30
+before_days = 10 #Number of days before ignition to include
+after_days  = 3
 SEQ_LEN = before_days + 1 + after_days #total days in each sequence
 print(f"Using sequence length: {SEQ_LEN} days (before={before_days}, fire day, after={after_days})")
 X_seq, X_static, y_seq, indices = [], [], [], []
@@ -177,7 +184,9 @@ X_static = np.array(X_static) #shape: (num_fires, n_static)
 y_seq = np.array(y_seq) #shape: (num_fires,)
 print(f"Built {len(X_seq)} valid sequences.")
 
-#TEMPORAL TRAIN/TEST SPLIT (train: before 2018, test: 2018+)
+#TEMPORAL TRAIN/TEST SPLIT
+#Training set: Fires from 1992–2017
+#Test set: Fires from 2018–2020
 years = df_balanced.loc[indices, 'FIRE_YEAR'].values
 train_mask = years < 2018
 test_mask = years >= 2018
@@ -272,7 +281,7 @@ criterion = nn.BCELoss() #Binary Cross Entropy Loss for binary classification
 optimizer = optim.Adam(model.parameters(), lr=0.001) #Adam optimizer with learning rate 0.001
 
 #TRAINING LOOP (50 epochs)
-epochs = 50
+epochs = 50 #entire training dataset 50 times during training
 model.train() #set to training mode
 
 for epoch in range(epochs):
