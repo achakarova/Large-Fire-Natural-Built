@@ -11,20 +11,11 @@ import torch.nn as nn
 import torch.optim as optim #optimizers like Adam (updates weights during training)
 from torch.utils.data import DataLoader, TensorDataset #for batching data
 
-#To do: Small fires: run small fires not included in train/test = run model to make sure true positive/negative ratio is correct
-#Feature importance: figure out what its not using much
-
-#current conditions for fire, past 10 days, difference 3 day chunks of weather data and order from smallest wind/other variables to the largest 
-# and run them all through the LSTM with the same initial 10 days = how does risk of wildfire changes over the next. how much does that risk go up 
-# = dependednt on the future. 
-
-#using today's conditions, some test cases on LA mountains 
-
-
+###RANDOM SEEDS FOR REPRODUCIBILITY
 random.seed(42)
 np.random.seed(42)
 torch.manual_seed(42)
-os.chdir("GridMetData") #Change to your directory
+os.chdir('/hickory/proj/zefflab/projects/FireData/GridMetData/')
 df = pd.read_csv('fires_with_weather_roads_pop.csv')
 df['LARGE_FIRE'] = (df['FIRE_SIZE'] > 100).astype(int)
 df['DISCOVERY_DATE'] = pd.to_datetime(df['DISCOVERY_DATE'])
@@ -166,7 +157,7 @@ for idx, row in df_balanced.iterrows():
         if any(np.isnan(values)):
             missing = True
             break
-        seq.append(values) #Seq becomes list of 13 variables, each with 30 values # seq is a list of variables, each with SEQ_LEN values.
+        seq.append(values) #Seq becomes list of 13 variables, each with SEQ_LEN values # seq is a list of variables, each with SEQ_LEN values.
 
     if missing:
         continue
@@ -261,7 +252,7 @@ class BiLSTMWithStatic(nn.Module):
 
         #Take the last hidden state from both directions
         #h_n shape: (num_layers * num_directions, batch, hidden_size)
-        #h_n[-2] = backward, h_n[-1] = forward -> concatenate
+        #h_n[-2] = forward, h_n[-1] = backward -> concatenate
         last_hidden = torch.cat((h_n[-2, :, :], h_n[-1, :, :]), dim=1)
         last_hidden = self.dropout_lstm(last_hidden) #Apply dropout to combined hidden state #Result: (batch, hidden_size * 2).
         combined = torch.cat((last_hidden, x_static), dim=1) #Concatenate with static features = vector that contains both temporal and static information
