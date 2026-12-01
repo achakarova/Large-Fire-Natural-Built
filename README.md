@@ -12,7 +12,6 @@ This project combines historical California wildfire records with county-level w
 - **Road networks:** `Shapefiles/Roads/` contains the road shapefiles and their companion `.dbf`, `.shx` and `.prj` files. Use the filenames specified in `1FiresWeatherRoads.py`; California and Arizona require `RouteId` and `RouteNameS`, respectively.
 - **Population:** `GHS_Population/` contains individual downloaded TIFF tiles. `GHS_Mosaics/` contains the merged rasters created by `2FiresPop.py`.
 
-The commands below use short script names. On SLURM, submit them from the folder containing the Python scripts using `sbatch bash/<filename>.bash` followed by any arguments. Complete each required stage before running a dependent stage.
 
 ## 2. Weather and roads — `1FiresWeatherRoads.py`
 
@@ -42,7 +41,7 @@ GHS-POP R2023A tiles are downloaded from the European Commission's JRC server an
 
 Each fire is assigned to the closest GHS epoch. Ignition coordinates are transformed from WGS84 to Mollweide (ESRI:54009). Population density is calculated from raster population counts and cell area. An expanding-square search finds cells exceeding the urban (1,500), suburban (300), low-density (50) and rural (10 people/km²) thresholds.
 
-The search uses strict `>` thresholds and `MAX_K = 800`. Distances are in kilometers; a missing value is returned when no qualifying cell is found. The search returns the nearest qualifying cell within the first successful square, rather than guaranteeing the global Euclidean nearest cell. Raster nodata is treated as zero.
+The search uses strict `>` thresholds and `MAX_K = 800`. Distances are in kilometers; a missing value is returned when no qualifying cell is found. The search returns the nearest qualifying cell within the first successful square. Raster nodata is treated as zero.
 
 **Inputs:** `fires_with_weather_roads.csv` and GHS population tiles or mosaics (unless downloading).
 
