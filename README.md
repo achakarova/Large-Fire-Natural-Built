@@ -97,6 +97,7 @@ bash 4BILSTMSens.bash
 
 Available arguments for partial runs: `--train-only`, `--plot-only` (choose one).
 
+<<<<<<< HEAD
 (Compares windows on the same sampled test years, so the best window's performance is exploratory)
 
 ## 6. BiLSTM attention and feature importance — `5BILSTMAttention.py`
@@ -172,6 +173,9 @@ Available arguments: `--inventory /path/to/ca_fire_data.csv`, `--root /path/to/G
 ### Reusing results
 
 Files 5–7 share `TailRiskResults/` default.
+=======
+The sweep compares windows on the same sampled test years, so the best window's performance is exploratory.
+>>>>>>> 97964556bbf84fb7fd2b0c8e1b2a50df306c81bb
 
 ## Data Sources
 - **Fire occurrence (`ca_fire_data.csv`):** California records from the Fire Program Analysis Fire-Occurrence Database (FPA FOD). FPA FOD reference: Short, Karen C. 2026. *Spatial wildfire occurrence data for the United States, 1992-2024 [FPA_FOD_20260615].* 7th Edition. Fort Collins, CO: Forest Service Research Data Archive. https://doi.org/10.2737/RDS-2013-0009.7
