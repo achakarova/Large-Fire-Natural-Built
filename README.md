@@ -65,11 +65,11 @@ The model uses 13 daily weather variables and 15 static features (road distances
 
 Incomplete records are removed, small fires are undersampled to 1.5 times the number of large fires, and the sampled records are split chronologically: training before 2018 and testing from 2018 onward. Weather and static scalers are fitted on training data only.
 
-The BiLSTM has 64 hidden units in each direction and a 32-unit fully connected layer. Training uses 50 epochs, Adam, binary cross entropy, batch size 128 and learning rate 0.001. The classification threshold is 0.5.
+The BiLSTM has 64 hidden units in each direction and training uses 50 epochs, Adam, binary cross entropy, batch size 128 and learning rate 0.001. The classification threshold is 0.5.
 
 **Inputs:** `fires_with_weather_roads_pop.csv`, `WeatherData/` and the county shapefile.
 
-**Outputs:** Accuracy, precision, recall, F1 and confusion matrix in the terminal or SLURM log.
+**Outputs:** Accuracy, precision, recall, F1 and confusion matrix in the SLURM.
 
 ### Running the model
 
@@ -78,10 +78,6 @@ The BiLSTM has 64 hidden units in each direction and a 32-unit fully connected l
 ```bash
 bash 3BILSTM.bash
 ```
-
-Available arguments: None; model settings are defined in the Python script.
-
-Metrics describe the undersampled test population, and scores are not calibrated to natural fire prevalence. Predictions are conditional on ignition. Observed post-ignition weather and concurrent large-fire counts based on recorded final fire size and containment dates are not necessarily available at ignition time.
 
 ## 5. Weather-window sensitivity — `4BILSTMSens.py`
 
@@ -101,7 +97,7 @@ bash 4BILSTMSens.bash
 
 Available arguments for partial runs: `--train-only`, `--plot-only` (choose one).
 
-The sweep compares windows on the same sampled test years, so the best window's performance is exploratory rather than an independent final evaluation.
+The sweep compares windows on the same sampled test years, so the best window's performance is exploratory.
 
 ## Data Sources
 - **Fire occurrence (`ca_fire_data.csv`):** California records from the Fire Program Analysis Fire-Occurrence Database (FPA FOD). FPA FOD reference: Short, Karen C. 2026. *Spatial wildfire occurrence data for the United States, 1992-2024 [FPA_FOD_20260615].* 7th Edition. Fort Collins, CO: Forest Service Research Data Archive. https://doi.org/10.2737/RDS-2013-0009.7
