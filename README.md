@@ -171,6 +171,14 @@ Available arguments: `--inventory /path/to/ca_fire_data.csv`, `--root /path/to/G
 
 #### Files 5–7 share `TailRiskResults/` default.
 
+## Next Steps
+
+- Update to the seventh edition of the FPA FOD (1992–2024), rerun preprocessing and retrain the models.
+- Investigate missing `fm100` values, feature removal and undersampling strategies.
+- Improve feature-by-day attention heatmaps and explore a multihead attention prediction head.
+- Analyze yearly joint distributions of wind and atmospheric dryness using updated weather data.
+- Evaluate individual grid-cell predictions and spatial mean, median.
+
 ## Data Sources
 - **Fire occurrence (`ca_fire_data.csv`):** California records from the Fire Program Analysis Fire-Occurrence Database (FPA FOD). FPA FOD reference: Short, Karen C. 2026. *Spatial wildfire occurrence data for the United States, 1992-2024 [FPA_FOD_20260615].* 7th Edition. Fort Collins, CO: Forest Service Research Data Archive. https://doi.org/10.2737/RDS-2013-0009.7
     - Filter to California and export the required attributes and WGS84 point geometry as WKT.
